@@ -117,7 +117,7 @@
       const gx = el('g', { class: 'marca-n', 'data-i': i, tabindex: 0, role: 'button', 'aria-label': `Anillo ${i + 1}: ${a.tit}` }, marcas);
       const cx = 500 + rm * Math.cos(ang), cy = 500 + rm * Math.sin(ang);
       el('circle', { class: 'toque', cx, cy, r: 44 }, gx);
-      el('circle', { cx, cy, r: 26 }, gx);
+      el('circle', { cx, cy, r: 21 }, gx);
       el('text', { x: cx, y: cy }, gx).textContent = i + 1;
       return gx;
     });
@@ -174,7 +174,7 @@
 
   const tapan = new Set();
   const ioTapa = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)); barra.classList.toggle('oculta', tapan.size > 0); }, { threshold: 0 });
-  [$('.pie'), $('#rodaja'), $('#ticket'), $('.casas')].forEach(n => n && ioTapa.observe(n));
+  [$('.pie'), $('#placa'), $('#ticket'), ...$$('.tarjeta__pie')].forEach(n => n && ioTapa.observe(n));
 
   /* ---------- botón: el color crece desde donde tocás ---------- */
   $$('.btn').forEach(b => b.addEventListener('pointerdown', e => {
@@ -356,7 +356,7 @@
         const eligeSalida = a && !b;
         let des = pasado;
         if (!des && !eligeSalida && ocu) des = true;
-        if (!des && !eligeSalida && +f === +limiteSalida) des = true;
+        if (!des && !eligeSalida && f >= new Date(limiteSalida.getFullYear(), limiteSalida.getMonth(), limiteSalida.getDate() - 1)) des = true;
         if (!des && eligeSalida && f > a && !libreRango(a, f)) des = true;
         if (ocu && !(eligeSalida && !des) && !(b && +f === +b)) cls += ' ocu';
         const label = `${DSEM[f.getDay()]} ${nd} de ${MESES[f.getMonth()]}${ocu ? ', ocupada' : ''}`;

@@ -142,7 +142,7 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 .marca-n{cursor:pointer;outline:none}
 .marca-n:focus-visible circle:not(.toque){stroke:var(--farolito);stroke-width:6}
 .marca-n circle{fill:var(--lino);stroke:var(--bosque);stroke-width:3;transition:fill .3s}
-.marca-n text{font:700 30px var(--tit);fill:var(--bosque);color:var(--bosque);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.marca-n text{font:700 26px var(--tit);fill:var(--bosque);color:var(--bosque);text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .marca-n.sel circle{fill:var(--bosque);stroke:var(--farolito)}
 .marca-n.sel text{fill:var(--lino);color:var(--lino)}
 .marca-n .toque{fill:transparent;stroke:none}
