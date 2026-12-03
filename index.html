@@ -29,7 +29,7 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=9">
+<link rel="stylesheet" href="css/estilos.css?v=10">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -194,12 +194,29 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 </section>
 
 <footer class="pie">
-  <div class="pie__marca"><svg><use href="#pinos"/></svg><span><b>TreeHouse</b><i>eco lodge</i></span></div>
-  <div class="pie__datos">
-    <p>Camino de la Aguada, La Barra · Maldonado, Uruguay<br>A 100 m de la Laguna Blanca · solo adultos</p>
-    <p class="pie__links"><a href="https://wa.me/59896390232" target="_blank" rel="noopener">WhatsApp +598 96 390 232</a><a href="https://www.instagram.com/treehouse.ecolodge/" target="_blank" rel="noopener">@treehouse.ecolodge</a><a href="mailto:treehouseecolodge@gmail.com">treehouseecolodge@gmail.com</a></p>
+  <div class="pie__in">
+    <div class="pie__marca">
+      <div class="pie__logo"><svg><use href="#pinos"/></svg><span><b>TreeHouse</b><i>eco lodge</i></span></div>
+      <p class="pie__frase">Dos casas en los árboles, a 3 m del suelo, entre pinos y a 100 m de la Laguna Blanca.</p>
+    </div>
+    <div class="pie__col">
+      <h3>Dónde</h3>
+      <p>Camino de la Aguada, La Barra<br>Maldonado, Uruguay</p>
+      <p>Check-in 16:00 a 22:00 hs<br>Salida hasta las 12:00 hs</p>
+    </div>
+    <div class="pie__col">
+      <h3>Contacto</h3>
+      <ul class="pie__links">
+        <li><a href="https://wa.me/59896390232" target="_blank" rel="noopener">WhatsApp +598 96 390 232</a></li>
+        <li><a href="https://www.instagram.com/treehouse.ecolodge/" target="_blank" rel="noopener">@treehouse.ecolodge</a></li>
+        <li><a href="mailto:treehouseecolodge@gmail.com">treehouseecolodge@gmail.com</a></li>
+      </ul>
+    </div>
   </div>
-  <p class="credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+  <div class="pie__base">
+    <p>© 2026 TreeHouse EcoLodge · Solo adultos</p>
+    <p class="credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+  </div>
 </footer>
 </main>
 
@@ -217,7 +234,7 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
   <a href="#estadia" class="barra__r">Reservar</a>
 </nav>
 
-<script src="js/main.js?v=9" defer></script>
+<script src="js/main.js?v=10" defer></script>
 <script type="module">import { montarMapas } from './kit/mapa.js'; montarMapas();</script>
 </body>
 </html>
