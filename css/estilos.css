@@ -419,7 +419,9 @@ html.con-visor body{overflow:hidden}
 .cerca span{font-size:14px;line-height:1.35;opacity:.9}
 .llegar__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:6px}
 .llegar__mapa{border-radius:8px;overflow:hidden;min-height:420px;position:relative;box-shadow:0 0 0 2px rgba(239,232,220,.25)}
-.mapa{position:absolute;inset:0}
+.llegar__mapa{display:grid}
+.llegar__mapa .mapa{position:relative!important;width:100%;height:420px}
+@media (min-width:1000px){.llegar__mapa .mapa{height:100%;min-height:560px}}
 .pin{width:64px;height:74px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 .pin svg{width:100%;height:100%;display:block}
 @media (min-width:1000px){
