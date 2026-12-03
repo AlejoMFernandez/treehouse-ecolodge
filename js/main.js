@@ -174,7 +174,7 @@
 
   const tapan = new Set();
   const ioTapa = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)); barra.classList.toggle('oculta', tapan.size > 0); }, { threshold: 0 });
-  [$('.pie'), $('#placa'), $('#ticket'), ...$$('.tarjeta__pie')].forEach(n => n && ioTapa.observe(n));
+  [$('.pie'), $('#placa'), $('#ticket'), $('#mosaico'), $('.llegar__acciones'), ...$$('.tarjeta__pie')].forEach(n => n && ioTapa.observe(n));
 
   /* ---------- botón: el color crece desde donde tocás ---------- */
   $$('.btn').forEach(b => b.addEventListener('pointerdown', e => {
@@ -250,7 +250,7 @@
   function arrastrable(pista, onTap) {
     let x0 = 0, s0 = 0, mov = false, activo = false;
     pista.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (e.pointerType !== 'mouse' || e.button !== 0 || pista.classList.contains('zoom')) return;
       activo = true; mov = false; x0 = e.clientX; s0 = pista.scrollLeft;
       pista.setPointerCapture(e.pointerId);
     });
@@ -281,42 +281,74 @@
     const c = CASAS.find(x => x.id === t.dataset.casa);
     let raf = 0;
     p.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { cont.textContent = `${indice(p) + 1} / ${n}`; }); }, { passive: true });
-    arrastrable(p, () => abrirVisor(c, indice(p)));
-    p.addEventListener('click', e => { if (e.pointerType !== 'mouse' && e.detail) abrirVisor(c, indice(p)); });
-    p.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(p, indice(p) + 1); if (e.key === 'ArrowLeft') ir(p, indice(p) - 1); if (e.key === 'Enter') abrirVisor(c, indice(p)); });
+    arrastrable(p, () => abrirVisor(setCasa(c), indice(p)));
+    p.addEventListener('click', e => { if (e.pointerType !== 'mouse' && e.detail) abrirVisor(setCasa(c), indice(p)); });
+    p.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(p, indice(p) + 1); if (e.key === 'ArrowLeft') ir(p, indice(p) - 1); if (e.key === 'Enter') abrirVisor(setCasa(c), indice(p)); });
     $('.carr__fl--a', t).addEventListener('click', () => ir(p, indice(p) - 1));
     $('.carr__fl--s', t).addEventListener('click', () => ir(p, indice(p) + 1));
-    $('.carr__ver', t).addEventListener('click', () => abrirVisor(c, indice(p)));
+    $('.carr__ver', t).addEventListener('click', () => abrirVisor(setCasa(c), indice(p)));
     $('.elegir', t).addEventListener('click', () => elegirCasa(c.id, true));
   });
 
-  // visor a pantalla completa
+  // visor a pantalla completa (fotos enteras; doble toque o doble clic acerca)
   const visor = $('#visor'), vPista = $('#vPista');
-  let vCasa = null, vVolver = null;
-  function abrirVisor(c, i) {
-    vCasa = c; vVolver = document.activeElement;
-    $('#vNombre').textContent = c.nombre;
-    vPista.innerHTML = c.fotos.map(([f, alt]) => `<figure class="visor__f"><img src="img/c-${f}.webp" alt="${alt}" decoding="async"></figure>`).join('');
+  let vSet = null, vVolver = null;
+  function abrirVisor(set, i) {
+    vSet = set; vVolver = document.activeElement;
+    $('#vNombre').textContent = set.titulo;
+    vPista.innerHTML = set.fotos.map(([src, alt]) => `<figure class="visor__f"><img src="${src}" alt="${alt}" decoding="async" draggable="false"></figure>`).join('');
     $$('img', vPista).forEach(img => { const ok = () => img.closest('figure').classList.add('ok'); if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok, { once: true }); });
     visor.hidden = false; d.classList.add('con-visor');
     requestAnimationFrame(() => { vPista.scrollLeft = i * vPista.clientWidth; contV(); });
     $('#vX').focus();
   }
-  function cerrarVisor() { visor.hidden = true; d.classList.remove('con-visor'); vVolver?.focus?.(); }
+  const setCasa = c => ({ titulo: c.nombre, casa: c.id, fotos: c.fotos.map(([f, alt]) => [`img/c-${f}.webp`, alt]) });
+  function cerrarVisor() { sinZoom(); visor.hidden = true; d.classList.remove('con-visor'); vVolver?.focus?.(); }
   const contV = () => { $('#vCont').textContent = `${indice(vPista) + 1} / ${vPista.children.length}`; };
   vPista.addEventListener('scroll', () => requestAnimationFrame(contV), { passive: true });
   arrastrable(vPista);
+  const pasar = k => { sinZoom(); ir(vPista, indice(vPista) + k); };
   $('#vX').addEventListener('click', cerrarVisor);
-  $('#vAnt').addEventListener('click', () => ir(vPista, indice(vPista) - 1));
-  $('#vSig').addEventListener('click', () => ir(vPista, indice(vPista) + 1));
-  $('#vFechas').addEventListener('click', e => { e.preventDefault(); cerrarVisor(); if (vCasa) elegirCasa(vCasa.id, true); });
-  visor.addEventListener('click', e => { if (e.target === visor || e.target.classList.contains('visor__f')) cerrarVisor(); });
+  $('#vAnt').addEventListener('click', () => pasar(-1));
+  $('#vSig').addEventListener('click', () => pasar(1));
+  $('#vFechas').addEventListener('click', e => { e.preventDefault(); const c = vSet?.casa; cerrarVisor(); elegirCasa(c || st.casa, true); });
+  visor.addEventListener('click', e => { if (zoom) return; if (e.target === visor || e.target.classList.contains('visor__f')) cerrarVisor(); });
   addEventListener('keydown', e => {
     if (visor.hidden) return;
-    if (e.key === 'Escape') cerrarVisor();
-    if (e.key === 'ArrowRight') ir(vPista, indice(vPista) + 1);
-    if (e.key === 'ArrowLeft') ir(vPista, indice(vPista) - 1);
+    if (e.key === 'Escape') { zoom ? sinZoom() : cerrarVisor(); }
+    if (e.key === 'ArrowRight') pasar(1);
+    if (e.key === 'ArrowLeft') pasar(-1);
   });
+  // zoom: la foto se ve entera; doble toque/clic la acerca 2,4x en ese punto y se arrastra para recorrerla
+  const ZS = 2.4; let zoom = null;
+  function sinZoom() {
+    if (!zoom) return;
+    zoom.img.style.transform = ''; zoom.fig.classList.remove('zoom'); vPista.classList.remove('zoom'); zoom = null;
+  }
+  function acercar(fig, x, y) {
+    const img = $('img', fig); if (!img) return;
+    if (zoom) { sinZoom(); return; }
+    const r = img.getBoundingClientRect();
+    const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+    zoom = { fig, img, w: r.width, h: r.height, tx: -dx * (ZS - 1), ty: -dy * (ZS - 1) };
+    limitar(); fig.classList.add('zoom'); vPista.classList.add('zoom'); pintarZoom();
+  }
+  function limitar() { const mx = zoom.w * (ZS - 1) / 2, my = zoom.h * (ZS - 1) / 2; zoom.tx = Math.max(-mx, Math.min(mx, zoom.tx)); zoom.ty = Math.max(-my, Math.min(my, zoom.ty)); }
+  const pintarZoom = () => { zoom.img.style.transform = `translate(${zoom.tx}px,${zoom.ty}px) scale(${ZS})`; };
+  const figActual = () => vPista.children[indice(vPista)];
+  vPista.addEventListener('dblclick', e => { const f = figActual(); if (f) acercar(f, e.clientX, e.clientY); });
+  let ultimoToque = 0, pan = null;
+  vPista.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') {
+      const ahora = performance.now();
+      if (ahora - ultimoToque < 300) { const f = figActual(); if (f) { acercar(f, e.clientX, e.clientY); ultimoToque = 0; return; } }
+      ultimoToque = ahora;
+    }
+    if (zoom) { pan = { x: e.clientX, y: e.clientY, tx: zoom.tx, ty: zoom.ty }; vPista.setPointerCapture(e.pointerId); }
+  });
+  vPista.addEventListener('pointermove', e => { if (!zoom || !pan) return; zoom.tx = pan.tx + e.clientX - pan.x; zoom.ty = pan.ty + e.clientY - pan.y; limitar(); pintarZoom(); });
+  const finPan = () => { pan = null; };
+  vPista.addEventListener('pointerup', finPan); vPista.addEventListener('pointercancel', finPan);
 
   function elegirCasa(id, irCal) {
     if (st.casa !== id) { st.casa = id; st.llegada = st.salida = null; }
@@ -414,5 +446,34 @@
     const tk = $('#ticket'); tk.classList.remove('late'); void tk.offsetWidth; tk.classList.add('late');
   }
   elegirCasa('achara', false);
+
+
+  /* ---------- Galería ---------- */
+  const GAL = [
+    { id: 'bosque', t: 'El bosque', fotos: ['Sendero entre los pinos','El bosque y las casas','La hamaca del baño de bosque','El camino de tierra','Los pinos desde la casa','Agujas de pino','Flores del monte'] },
+    { id: 'casas', t: 'Las casas', fotos: ['Casa del árbol sobre pilotes','La escalera caracol','Casa entre los pinos','La casa y su deck','El techo verde desde arriba','Casa del árbol en el bosque','Las casas entre los pinos'] },
+    { id: 'desayunos', t: 'Desayunos', fotos: ['El desayuno de Sara al aire libre','Frutillas y café en la cama','Café y sándwiches','La mesa del desayuno','Desayuno en el deck','La pizarra del desayuno','La cocina del desayuno'] },
+    { id: 'noche', t: 'De noche', fotos: ['La casa iluminada de noche','El deck con velas','Farol en el deck','Luz cálida adentro','Hojas de noche','La noche en el bosque'] }
+  ];
+  const galSet = g => ({ titulo: g.t, fotos: g.fotos.map((alt, i) => [`img/g-${g.id}${i + 1}.webp`, alt]) });
+  let galSel = 0;
+  const chips = $('#galChips'), mos = $('#mosaico'), galVer = $('#galVer');
+  chips.innerHTML = GAL.map((g, i) => `<button type="button" class="chip chip--gal" role="tab" aria-selected="${i === 0}" data-i="${i}">${g.t}</button>`).join('');
+  function pintarGal() {
+    const g = GAL[galSel];
+    mos.innerHTML = `<div class="mosaico__pista">${g.fotos.map((alt, i) => `<figure class="mos__f" data-i="${i}" style="--k:${i}"><img src="img/g-${g.id}${i + 1}-s.webp" alt="${alt}" loading="lazy" decoding="async" draggable="false"></figure>`).join('')}</div>`;
+    $$('.mos__f img', mos).forEach(img => { const ok = () => img.closest('figure').classList.add('ok'); if (img.complete && img.naturalWidth) ok(); else img.addEventListener('load', ok, { once: true }); });
+    $('span', galVer).textContent = `Ver las ${g.fotos.length} fotos de ${g.t.toLowerCase()}`;
+    const pista = $('.mosaico__pista', mos);
+    arrastrable(pista, e => { const f = e.target.closest?.('.mos__f') || document.elementFromPoint(e.clientX, e.clientY)?.closest('.mos__f'); if (f) abrirVisor(galSet(g), +f.dataset.i); });
+    pista.addEventListener('click', e => { if (e.pointerType === 'mouse') return; const f = e.target.closest('.mos__f'); if (f) abrirVisor(galSet(g), +f.dataset.i); });
+    mos.classList.remove('cambia'); void mos.offsetWidth; mos.classList.add('cambia');
+  }
+  chips.addEventListener('click', e => {
+    const b = e.target.closest('.chip--gal'); if (!b) return;
+    galSel = +b.dataset.i; $$('.chip--gal', chips).forEach(x => x.setAttribute('aria-selected', x === b)); pintarGal();
+  });
+  galVer.addEventListener('click', () => abrirVisor(galSet(GAL[galSel]), 0));
+  pintarGal();
 
 })();

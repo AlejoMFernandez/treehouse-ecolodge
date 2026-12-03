@@ -29,7 +29,7 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
 <link rel="preload" href="fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/estilos.css?v=5">
+<link rel="stylesheet" href="css/estilos.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -77,41 +77,6 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
   </div>
 </section>
 
-<section class="anillos" id="anillos" aria-labelledby="anillosT">
-  <header class="anillos__cab">
-    <p class="kicker kicker--osc rv-t">Alrededor de tu casa</p>
-    <h2 id="anillosT" class="anillos__titulo rv-t">Contá los anillos.</h2>
-    <p class="anillos__sub rv-t">Cada anillo es algo que vas a tener cerca. Tocá uno.</p>
-    <a class="btn btn--osc rv-t anillos__cta" href="#estadia"><span>¿Te quedás? Elegí tu casa</span></a>
-  </header>
-  <div class="rodaja rv-c" id="rodaja">
-    <svg class="rodaja__svg" viewBox="0 0 1000 1000" role="group" aria-label="Rodaja de pino con cinco anillos">
-      <defs>
-        <clipPath id="corazon"><circle cx="500" cy="500" r="196"/></clipPath>
-        <clipPath id="revela"><circle id="revelaC" cx="500" cy="500" r="0"/></clipPath>
-      </defs>
-      <g id="bandas"></g><g id="lineas"></g><g id="textos"></g><g id="ondas"></g>
-      <g clip-path="url(#corazon)">
-        <rect x="300" y="300" width="400" height="400" fill="#48543F"/>
-        <use href="#pinos" x="400" y="372" width="200" height="256" class="corazon__pinos" id="corPinos"/>
-        <image id="corA" x="300" y="300" width="400" height="400" preserveAspectRatio="xMidYMid slice" href=""/>
-        <image id="corB" x="300" y="300" width="400" height="400" preserveAspectRatio="xMidYMid slice" href="" clip-path="url(#revela)"/>
-      </g>
-      <circle cx="500" cy="500" r="196" fill="none" stroke="#EFE8DC" stroke-width="5"/>
-      <g id="marcas"></g>
-    </svg>
-    <div class="placa" id="placa" aria-live="polite">
-      <button class="placa__nav" id="ant" type="button" aria-label="Anillo anterior">‹</button>
-      <div class="placa__cuerpo">
-        <p class="placa__dist" id="pDist">Cinco anillos</p>
-        <h3 class="placa__tit" id="pTit">Empezá por el centro</h3>
-        <p class="placa__txt" id="pTxt">Del corazón para afuera: tu casa, el desayuno, el techo, el bosque y el mar.</p>
-      </div>
-      <button class="placa__nav" id="sig" type="button" aria-label="Anillo siguiente">›</button>
-    </div>
-  </div>
-</section>
-
 <section class="estadia" id="estadia" aria-labelledby="estadiaT">
   <header class="estadia__cab">
     <div class="estadia__izq"><p class="kicker rv-t">Reservá directo</p>
@@ -154,6 +119,80 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
   </div>
 </section>
 
+<section class="anillos" id="anillos" aria-labelledby="anillosT">
+  <header class="anillos__cab">
+    <p class="kicker kicker--osc rv-t">Alrededor de tu casa</p>
+    <h2 id="anillosT" class="anillos__titulo rv-t">Contá los anillos.</h2>
+    <p class="anillos__sub rv-t">Cada anillo es algo que vas a tener cerca. Tocá uno.</p>
+    <a class="btn btn--osc rv-t anillos__cta" href="#estadia"><span>¿Te quedás? Volvé a las fechas</span></a>
+  </header>
+  <div class="rodaja rv-c" id="rodaja">
+    <svg class="rodaja__svg" viewBox="0 0 1000 1000" role="group" aria-label="Rodaja de pino con cinco anillos">
+      <defs>
+        <clipPath id="corazon"><circle cx="500" cy="500" r="196"/></clipPath>
+        <clipPath id="revela"><circle id="revelaC" cx="500" cy="500" r="0"/></clipPath>
+      </defs>
+      <g id="bandas"></g><g id="lineas"></g><g id="textos"></g><g id="ondas"></g>
+      <g clip-path="url(#corazon)">
+        <rect x="300" y="300" width="400" height="400" fill="#48543F"/>
+        <use href="#pinos" x="400" y="372" width="200" height="256" class="corazon__pinos" id="corPinos"/>
+        <image id="corA" x="300" y="300" width="400" height="400" preserveAspectRatio="xMidYMid slice" href=""/>
+        <image id="corB" x="300" y="300" width="400" height="400" preserveAspectRatio="xMidYMid slice" href="" clip-path="url(#revela)"/>
+      </g>
+      <circle cx="500" cy="500" r="196" fill="none" stroke="#EFE8DC" stroke-width="5"/>
+      <g id="marcas"></g>
+    </svg>
+    <div class="placa" id="placa" aria-live="polite">
+      <button class="placa__nav" id="ant" type="button" aria-label="Anillo anterior">‹</button>
+      <div class="placa__cuerpo">
+        <p class="placa__dist" id="pDist">Cinco anillos</p>
+        <h3 class="placa__tit" id="pTit">Empezá por el centro</h3>
+        <p class="placa__txt" id="pTxt">Del corazón para afuera: tu casa, el desayuno, el techo, el bosque y el mar.</p>
+      </div>
+      <button class="placa__nav" id="sig" type="button" aria-label="Anillo siguiente">›</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="galeria" id="galeria" aria-labelledby="galeriaT">
+  <header class="galeria__cab">
+    <div><p class="kicker kicker--osc rv-t">Fotos</p>
+    <h2 id="galeriaT" class="galeria__titulo rv-t">El bosque, las casas y el desayuno.</h2></div>
+    <div class="chips rv-t" role="tablist" aria-label="Elegí qué fotos ver" id="galChips"></div>
+  </header>
+  <div class="mosaico rv-t" id="mosaico"></div>
+  <div class="galeria__pie rv-t"><button type="button" class="btn btn--osc" id="galVer"><span>Ver las fotos</span></button></div>
+</section>
+
+<section class="llegar" id="llegar" aria-labelledby="llegarT">
+  <div class="llegar__info rv-t">
+    <p class="kicker">Cómo llegar</p>
+    <h2 id="llegarT" class="llegar__titulo">En el bosque de La Barra.</h2>
+    <p class="llegar__dir">Camino de la Aguada, La Barra · Maldonado, Uruguay</p>
+    <dl class="horas">
+      <div><dt>Check-in</dt><dd>16:00 a 22:00 hs</dd></div>
+      <div><dt>Salida hasta</dt><dd>12:00 hs</dd></div>
+    </dl>
+    <ul class="cerca">
+      <li><b>100 m</b><span>Laguna Blanca</span></li>
+      <li><b>10 min</b><span>en bici a la playa</span></li>
+      <li><b>Solo</b><span>adultos</span></li>
+    </ul>
+    <div class="llegar__acciones">
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-34.8990592,-54.8472048" target="_blank" rel="noopener"><span>Cómo llego</span></a>
+      <a class="lnk" href="https://wa.me/59896390232" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+  <div class="llegar__mapa rv-t">
+    <div class="mapa" data-kit-mapa data-lat="-34.8990592" data-lng="-54.8472048" data-zoom="14" data-nombre="TreeHouse EcoLodge" data-direccion="Camino de la Aguada, La Barra" data-globo-alto="74" data-filtro="sepia(.28) saturate(.75) hue-rotate(28deg) brightness(.97)">
+      <template data-kit-mapa-pin><div class="pin"><svg viewBox="0 0 64 74" aria-hidden="true"><path d="M32 72 21 55h22z" fill="#232A1F"/><circle cx="32" cy="30" r="28" fill="#EFE8DC" stroke="#232A1F" stroke-width="3"/><use href="#pinos" x="17" y="11" width="30" height="38" style="color:#48543F"/></svg></div></template>
+    </div>
+  </div>
+</section>
+
 <footer class="pie">
   <div class="pie__marca"><svg><use href="#pinos"/></svg><span><b>TreeHouse</b><i>eco lodge</i></span></div>
   <div class="pie__datos">
@@ -169,15 +208,16 @@ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))
   <div class="visor__pista" id="vPista"></div>
   <button type="button" class="visor__fl visor__fl--a" id="vAnt" aria-label="Foto anterior">‹</button>
   <button type="button" class="visor__fl visor__fl--s" id="vSig" aria-label="Foto siguiente">›</button>
-  <div class="visor__pie"><a class="btn" href="#estadia" id="vFechas"><span>Ver fechas</span></a></div>
+  <div class="visor__pie"><a class="btn" href="#estadia" id="vFechas"><span>Ver fechas</span></a><span class="visor__ayuda">Tocá dos veces para acercar</span></div>
 </div>
 
 <nav class="barra" aria-label="Secciones">
-  <a href="#inicio" class="barra__a"><svg><use href="#pinos"/></svg><span>Casas</span></a>
-  <a href="#anillos" class="barra__a"><span class="barra__ico" aria-hidden="true"></span><span>Alrededor</span></a>
+  <a href="#galeria" class="barra__a"><svg><use href="#pinos"/></svg><span>Fotos</span></a>
+  <a href="#llegar" class="barra__a"><span class="barra__ico" aria-hidden="true"></span><span>Llegar</span></a>
   <a href="#estadia" class="barra__r">Reservar</a>
 </nav>
 
-<script src="js/main.js?v=6" defer></script>
+<script src="js/main.js?v=9" defer></script>
+<script type="module">import { montarMapas } from './kit/mapa.js'; montarMapas();</script>
 </body>
 </html>
