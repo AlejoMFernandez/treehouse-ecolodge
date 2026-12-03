@@ -393,7 +393,7 @@ html.con-visor body{overflow:hidden}
 .llegar__dir{font:400 italic 21px/1.4 var(--fra)}
 .horas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
 .horas div{border:2px solid rgba(239,232,220,.35);border-radius:6px;padding:14px 16px;display:grid;gap:4px}
-.horas dt{font:600 15px/1 var(--tit);letter-spacing:.2em;text-transform:uppercase;color:var(--farolito)}
+.horas dt{font:600 15px/1 var(--tit);letter-spacing:.2em;text-transform:uppercase;color:#F2BE72}
 .horas dd{margin:0;font:700 clamp(21px,5.6vw,28px)/1.1 var(--tit);white-space:nowrap}
 .cerca{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid rgba(239,232,220,.25);padding-top:16px}
 .cerca li{display:grid;gap:2px}
@@ -422,13 +422,13 @@ html.con-visor body{overflow:hidden}
 .pie__logo b{font:700 30px/1 var(--tit)}
 .pie__logo i{font:500 12px/1.2 var(--tit);font-style:normal;letter-spacing:.38em;margin-top:4px}
 .pie__frase{margin:18px auto 0;max-width:32ch;font:italic 400 19px/1.45 var(--fra);color:rgba(239,232,220,.88)}
-.pie__col h3{margin:0 0 12px;font:600 13px/1 var(--tit);letter-spacing:.24em;text-transform:uppercase;color:var(--farolito)}
+.pie__col h3{margin:0 0 12px;font:600 13px/1 var(--tit);letter-spacing:.24em;text-transform:uppercase;color:#F2BE72}
 .pie__col p{margin:0 0 12px}
 .pie__col p:last-child{margin:0}
 .pie__links{list-style:none;margin:0;padding:0;display:grid;gap:2px;justify-items:center}
 .pie__links a{display:inline-flex;align-items:center;min-height:40px;color:var(--lino);text-decoration:underline;text-decoration-color:rgba(239,232,220,.35);text-underline-offset:4px;transition:text-decoration-color .25s,color .25s}
 .pie__links a:hover{color:var(--farolito);text-decoration-color:currentColor}
-.pie__base{margin-top:clamp(52px,6vw,72px);padding-top:24px;border-top:1px solid rgba(239,232,220,.2);display:grid;gap:8px;text-align:center;font-size:13px;color:rgba(239,232,220,.75)}
+.pie__base{margin-top:clamp(52px,6vw,72px);padding-top:24px;border-top:1px solid rgba(239,232,220,.2);display:grid;gap:8px;text-align:center;font-size:13px;color:rgba(239,232,220,.88)}
 .pie__base p{margin:0}
 .pie__base a{color:var(--lino);text-underline-offset:3px}
 @media (min-width:900px){
