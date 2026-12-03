@@ -63,16 +63,16 @@
     const casas = $$('.casa');
     let tocado = false, lado = 0;
     const abrir = (c, forzado) => {
-      const a = c.dataset.casa === 'a';
+      const a = c.dataset.casa === 'achara';
       dos.style.setProperty('--s', forzado ?? (esCelu() ? (a ? .6 : .4) : (a ? .64 : .36)));
-      casas.forEach(x => x.classList.toggle('abierta', x === c));
+      casas.forEach(x => { x.classList.toggle('abierta', x === c); x.classList.toggle('chica', x !== c && forzado == null); });
     };
     casas.forEach(c => {
       c.addEventListener('click', e => { if (e.target.closest('a')) return; tocado = true; abrir(c); });
       c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tocado = true; abrir(c); } });
       if (matchMedia('(hover: hover)').matches) c.addEventListener('pointerenter', () => { tocado = true; abrir(c); });
     });
-    dos.addEventListener('pointerleave', () => { if (matchMedia('(hover: hover)').matches) { dos.style.setProperty('--s', .5); casas.forEach(x => x.classList.remove('abierta')); } });
+    dos.addEventListener('pointerleave', () => { if (matchMedia('(hover: hover)').matches) { dos.style.setProperty('--s', .5); casas.forEach(x => x.classList.remove('abierta', 'chica')); } });
 
   }
 
@@ -84,7 +84,7 @@
     { dist: '10.000 m² de pinos', tit: 'Baño de bosque', txt: 'Shinrin-yoku: una hora entre los pinos, sin celular ni cámara, con los cinco sentidos.', foto: 'img/a-bosque.webp', corto: 'Bosque' },
     { dist: 'A 100 m y a minutos', tit: 'La laguna y el mar', txt: 'La Laguna Blanca a 100 m y las playas a 10 minutos en bici. De noche se escucha el mar.', foto: 'img/a-mar.webp', corto: 'Laguna y mar' }
   ];
-  const R = [148, 215, 275, 333, 392, 450];
+  const R = [196, 248, 298, 348, 398, 450];
   const bandas = $('#bandas'), lineas = $('#lineas'), textos = $('#textos'), marcas = $('#marcas'), ondas = $('#ondas');
   if (bandas) {
     lineas.classList.add('lineas');
@@ -111,7 +111,7 @@
     });
     // marcas numeradas sobre un radio, como contando los anillos
     const ang = -38 * Math.PI / 180;
-    el('line', { x1: 500 + 150 * Math.cos(ang), y1: 500 + 150 * Math.sin(ang), x2: 500 + 486 * Math.cos(ang), y2: 500 + 486 * Math.sin(ang), stroke: '#EFE8DC', 'stroke-width': 2, 'stroke-dasharray': '6 8', opacity: .55 }, marcas);
+    el('line', { x1: 500 + 198 * Math.cos(ang), y1: 500 + 198 * Math.sin(ang), x2: 500 + 486 * Math.cos(ang), y2: 500 + 486 * Math.sin(ang), stroke: '#EFE8DC', 'stroke-width': 2, 'stroke-dasharray': '6 8', opacity: .55 }, marcas);
     const mEls = ANILLOS.map((a, i) => {
       const rm = (R[i] + R[i + 1]) / 2;
       const gx = el('g', { class: 'marca-n', 'data-i': i, tabindex: 0, role: 'button', 'aria-label': `Anillo ${i + 1}: ${a.tit}` }, marcas);
@@ -147,7 +147,7 @@
       const t0 = performance.now();
       const paso = now => {
         const t = Math.max(0, Math.min(1, (now - t0) / (reduce ? 1 : 650)));
-        revC.setAttribute('r', (160 * (1 - Math.pow(1 - t, 3))).toFixed(1));
+        revC.setAttribute('r', (210 * (1 - Math.pow(1 - t, 3))).toFixed(1));
         if (t < 1) revAnim = requestAnimationFrame(paso);
         else { corA.setAttribute('href', a.foto); revC.setAttribute('r', 0); pines.style.opacity = 0; }
       };
@@ -174,7 +174,7 @@
 
   const tapan = new Set();
   const ioTapa = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? tapan.add(e.target) : tapan.delete(e.target)); barra.classList.toggle('oculta', tapan.size > 0); }, { threshold: 0 });
-  [$('.pie'), $('#placa'), $('#visor')].forEach(n => n && ioTapa.observe(n));
+  [$('.pie'), $('#rodaja'), $('#ticket'), $('.casas')].forEach(n => n && ioTapa.observe(n));
 
   /* ---------- botón: el color crece desde donde tocás ---------- */
   $$('.btn').forEach(b => b.addEventListener('pointerdown', e => {
@@ -201,6 +201,8 @@
   const usd = n => 'USD ' + n.toLocaleString('es-AR');
   const iso = f => f.getFullYear() + '-' + String(f.getMonth() + 1).padStart(2, '0') + '-' + String(f.getDate()).padStart(2, '0');
   const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  // temporada con tarifas conocidas: hasta el 31 de marzo (la salida puede ser el 1 de abril)
+  const limiteSalida = new Date(hoy.getMonth() > 2 ? hoy.getFullYear() + 1 : hoy.getFullYear(), 3, 1);
   // ocupación de ejemplo, fija por casa
   const OCUPADAS = {};
   CASAS.forEach((c, k) => {
@@ -210,7 +212,7 @@
       semilla = (semilla * 9301 + 49297) % 233280;
       const r = semilla / 233280;
       const enero = f.getMonth() === 0, finde = f.getDay() === 5 || f.getDay() === 6;
-      if ((enero && r < .55) || (finde && r < .5) || r < .12) {
+      if ((enero && r < .25) || (finde && r < .5) || r < .12) {
         const largo = 1 + Math.floor(r * 4);
         for (let j = 0; j < largo; j++) { const g = new Date(f); g.setDate(g.getDate() + j); set.add(iso(g)); }
         f.setDate(f.getDate() + largo);
@@ -307,7 +309,7 @@
   $('#vX').addEventListener('click', cerrarVisor);
   $('#vAnt').addEventListener('click', () => ir(vPista, indice(vPista) - 1));
   $('#vSig').addEventListener('click', () => ir(vPista, indice(vPista) + 1));
-  $('#vFechas').addEventListener('click', () => { if (vCasa) elegirCasa(vCasa.id, false); cerrarVisor(); });
+  $('#vFechas').addEventListener('click', e => { e.preventDefault(); cerrarVisor(); if (vCasa) elegirCasa(vCasa.id, true); });
   visor.addEventListener('click', e => { if (e.target === visor || e.target.classList.contains('visor__f')) cerrarVisor(); });
   addEventListener('keydown', e => {
     if (visor.hidden) return;
@@ -320,9 +322,9 @@
     if (st.casa !== id) { st.casa = id; st.llegada = st.salida = null; }
     $$('.tarjeta').forEach(t => { const s = t.dataset.casa === id; t.classList.toggle('sel', s); const b = $('.elegir', t); b.setAttribute('aria-pressed', s); b.textContent = s ? 'Elegida' : 'Elegir'; });
     pintarCal(); pintarCuenta();
-    if (irCal) $('.cal-caja').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    if (irCal) { const y = $('.cal-caja').getBoundingClientRect().top + scrollY - 16; scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
   }
-  $$('[data-elegir]').forEach(a => a.addEventListener('click', () => elegirCasa(a.dataset.elegir, false)));
+  $$('[data-elegir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); elegirCasa(a.dataset.elegir, true); }));
 
   // calendario
   const meses = $('#calMeses');
@@ -342,7 +344,7 @@
         const nd = i - off + 1;
         if (nd < 1 || nd > dias) { g += '<span class="dia vacio"></span>'; continue; }
         const f = new Date(m0.getFullYear(), m0.getMonth(), nd), key = iso(f);
-        const pasado = f < hoy, ocu = OCUPADAS[st.casa].has(key);
+        const pasado = f < hoy || f > limiteSalida, ocu = OCUPADAS[st.casa].has(key);
         const a = st.llegada, b = st.salida;
         let cls = 'dia';
         if (pasado) cls += ' pasado';
@@ -354,8 +356,9 @@
         const eligeSalida = a && !b;
         let des = pasado;
         if (!des && !eligeSalida && ocu) des = true;
+        if (!des && !eligeSalida && +f === +limiteSalida) des = true;
         if (!des && eligeSalida && f > a && !libreRango(a, f)) des = true;
-        if (ocu && !(eligeSalida && !des)) cls += ' ocu';
+        if (ocu && !(eligeSalida && !des) && !(b && +f === +b)) cls += ' ocu';
         const label = `${DSEM[f.getDay()]} ${nd} de ${MESES[f.getMonth()]}${ocu ? ', ocupada' : ''}`;
         g += `<button type="button" class="${cls}" data-f="${key}" ${des ? 'disabled' : ''} aria-label="${label}"><span>${nd}</span></button>`;
       }
@@ -363,6 +366,7 @@
     }
     meses.innerHTML = html;
     $('#calAnt').disabled = st.mes <= new Date(hoy.getFullYear(), hoy.getMonth(), 1);
+    $('#calSig').disabled = new Date(st.mes.getFullYear(), st.mes.getMonth() + n, 1) > new Date(limiteSalida.getFullYear(), 2, 1);
     $('#calAyuda').textContent = !st.llegada ? 'Tocá el día que llegás' : !st.salida ? 'Ahora tocá el día que te vas' : 'Listo. Podés cambiarlo cuando quieras';
   }
   meses.addEventListener('click', e => {
@@ -373,9 +377,10 @@
     pintarCal(); pintarCuenta();
   });
   $('#calAnt').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() - 1, 1); pintarCal(); });
-  $('#calSig').addEventListener('click', () => { st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() + 1, 1); pintarCal(); });
+  $('#calSig').addEventListener('click', () => { if ($('#calSig').disabled) return; st.mes = new Date(st.mes.getFullYear(), st.mes.getMonth() + 1, 1); pintarCal(); });
   let ancho = innerWidth;
-  addEventListener('resize', () => { if ((innerWidth >= 900) !== (ancho >= 900)) pintarCal(); ancho = innerWidth; });
+  const ajustarMes = () => { const tope = new Date(limiteSalida.getFullYear(), 3 - cuantosMeses(), 1); if (st.mes > tope) st.mes = tope; };
+  addEventListener('resize', () => { if ((innerWidth >= 900) !== (ancho >= 900)) { ajustarMes(); pintarCal(); } ancho = innerWidth; });
 
   // la cuenta
   $$('.chip').forEach(c => c.addEventListener('click', () => {

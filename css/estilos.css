@@ -85,7 +85,7 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 .casa picture{position:absolute;left:0;right:0;height:66%}
 .casa--a picture{top:0}.casa--b picture{bottom:0}
 .casa img{width:100%;height:100%;object-fit:cover}
-.casa--a img{object-position:50% 40%}
+.casa--a img{object-position:50% 56%}
 .casa--b img{object-position:50% 40%}
 .casa::after{content:"";position:absolute;inset:0;pointer-events:none}
 .casa--a::after{background:linear-gradient(180deg,rgba(35,42,31,.45) 0%,rgba(35,42,31,.08) 18%,rgba(35,42,31,.25) calc(var(--s) * 100% - 26%),rgba(35,42,31,.85) calc(var(--s) * 100%))}
@@ -104,7 +104,7 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 .hero-b__nombre{font:700 27px/1 var(--tit)}
 .hero-b__nombre i{font:500 12px/1 var(--tit);font-style:normal;letter-spacing:.38em;margin-left:6px}
 .hero-b__kicker{font:500 12px/1.4 var(--txt);letter-spacing:.16em;text-transform:uppercase}
-.hero-b::after{content:"";position:absolute;z-index:4;inset:0 0 auto;height:170px;background:linear-gradient(180deg,rgba(35,42,31,.82),rgba(35,42,31,.4) 60%,transparent);pointer-events:none}
+.hero-b::after{content:"";position:absolute;z-index:4;inset:0 0 auto;height:190px;background:linear-gradient(180deg,rgba(35,42,31,.9),rgba(35,42,31,.62) 55%,transparent);pointer-events:none}
 .casa.abierta .casa__linea{display:block}
 @media (min-width:768px){
   .casa--a{clip-path:inset(0 calc(100% - var(--s) * 100%) 0 0)}
@@ -131,7 +131,7 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 .anillos__cab{display:grid;justify-items:center;text-align:center;gap:12px;max-width:640px}
 .anillos__titulo{font:700 clamp(46px,6.4vw,96px)/.95 var(--tit);color:var(--bosque)}
 .anillos__sub{font:400 italic clamp(19px,1.6vw,23px)/1.45 var(--fra);color:var(--musgo)}
-.rodaja{position:relative;width:min(100%,430px);aspect-ratio:1;margin-bottom:120px}
+.rodaja{position:relative;width:min(100%,430px);aspect-ratio:1;margin-bottom:150px}
 .rodaja__svg{width:100%;height:100%;overflow:visible;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .banda{cursor:pointer;transition:fill .45s}
 .banda.sel{fill:var(--farolito)!important}
@@ -154,7 +154,7 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 .corazon__pinos{color:var(--lino)}
 #corA,#corB{transition:opacity .3s}
 
-.placa{position:absolute;left:50%;bottom:-118px;transform:translateX(-50%);width:min(100%,560px);height:168px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:6px;padding:14px 8px;background:var(--lino);border:2px solid var(--bosque);border-radius:4px;box-shadow:0 14px 30px -18px rgba(35,42,31,.55)}
+.placa{position:absolute;left:50%;bottom:-150px;transform:translateX(-50%);width:min(100%,560px);height:168px;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:6px;padding:14px 8px;background:var(--lino);border:2px solid var(--bosque);border-radius:4px;box-shadow:0 14px 30px -18px rgba(35,42,31,.55)}
 .placa__cuerpo{min-width:0;display:grid;gap:4px;text-align:center}
 .placa__dist{font:600 14px/1.2 var(--tit);letter-spacing:.24em;text-transform:uppercase;color:#8A5418}
 .placa__tit{font:700 28px/1.05 var(--tit);color:var(--bosque);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -167,7 +167,8 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 @media (min-width:768px){
   .rodaja{width:min(72svh,680px);margin-bottom:96px}
   .ring-txt{display:block}
-  .placa{bottom:-96px;height:176px;grid-template-columns:56px minmax(0,1fr) 56px;padding:18px 12px}
+.placa{height:176px;}
+  .placa{bottom:-160px;height:176px;grid-template-columns:56px minmax(0,1fr) 56px;padding:18px 12px}
   .placa__tit{font-size:34px}
   .placa__txt{font-size:16px;height:calc(16px * 1.45 * 3)}
   .placa__nav{width:48px;height:48px}
@@ -200,8 +201,8 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 @media (min-width:1000px){
   .anillos{grid-template-columns:minmax(0,340px) auto;justify-content:center;align-items:center;column-gap:clamp(48px,6vw,110px);padding-top:clamp(72px,9vh,120px);padding-bottom:clamp(120px,14vh,160px)}
   .anillos__cab{justify-items:start;text-align:left;align-self:center}
-  .rodaja{width:min(calc(100svh - 230px),700px);margin-bottom:0}
-  .placa{bottom:-78px}
+  .rodaja{width:min(calc(100svh - 300px),620px);margin-bottom:150px}
+  .placa{bottom:-160px}
 }
 
 /* ---------- Ajustes de la web final ---------- */
@@ -313,7 +314,7 @@ html:not(.js) .rv-c .rodaja__svg{clip-path:none}html:not(.js) .rv-c .placa{opaci
 }
 
 /* ---------- Visor ---------- */
-.visor{position:fixed;inset:0;z-index:90;background:rgba(20,24,18,.97);color:var(--lino);display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:visorIn .35s var(--ease)}
+.visor{position:fixed;inset:0;z-index:90;background:#141812;color:var(--lino);display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:visorIn .35s var(--ease)}
 @keyframes visorIn{from{opacity:0}}
 .visor__top{display:flex;align-items:center;gap:14px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px 20px}
 .visor__top b{font:700 26px/1 var(--tit)}
@@ -351,3 +352,20 @@ html.con-visor body{overflow:hidden}
 .hero-b__kicker .solo-d{display:none}
 @media (min-width:768px){.hero-b__kicker .solo-d{display:inline}}
 @media (max-width:767px){.hero-b__kicker{max-width:none}}
+
+.hero-b__arriba{text-shadow:0 1px 10px rgba(20,24,18,.7)}
+.pie__links{display:grid;gap:4px;justify-items:center}
+.pie__links a{display:flex;align-items:center;min-height:44px}
+@media (min-width:900px){.pie__links{justify-items:start}}
+.estadia__izq{display:grid;gap:12px}
+@media (min-width:1100px){
+  .estadia__cab{max-width:none;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;column-gap:56px}
+  .estadia__sub{padding-bottom:8px}
+}
+
+@media (min-width:768px){
+  .casa.chica .casa__nombre{transform:scale(.62)}
+  .casa.chica .casa__linea{opacity:0}
+  .casa__linea{transition:opacity .4s}
+  .casa.chica .casa__num{opacity:0}
+}
